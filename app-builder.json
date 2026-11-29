@@ -1,0 +1,41 @@
+{
+  "package_name": "snitchzero",
+  "version": "0.1.0",
+  "app_name": "SnitchZero",
+  "bin_name": "snitchzero",
+  "description": "Bluetooth detector for card skimmers, trackers, smart glasses and ALPR cameras",
+  "store": {
+    "summary": "Detects skimmers, trackers following you, smart glasses and ALPR cameras",
+    "description": "SnitchZero listens to Bluetooth around you and warns about gas-pump card skimmers (HC-05 / RN-41 serial modules), item trackers that are following you (AirTag and Find My, SmartTag, Tile, Chipolo, Google Find Hub), smart glasses with cameras (Meta Ray-Ban / Oakley, Snap Spectacles) and some ALPR cameras. Every alert shows the evidence behind it plus practical tips.\n\nHunt mode helps you find the device: on the standard CardputerZero a gyro sweep radar points to the strongest signal; on the Lite it switches automatically to a hot/cold finder. Distance bands, a signal meter and Geiger-style beeps guide you in.\n\nEverything stays on the device. No alert does not mean safe: some skimmers have no Bluetooth, and newer Flock cameras no longer broadcast. Keys: F/X/Z/C to move, Enter to open, H to hunt, Esc to go back.",
+    "categories": [
+      "Security",
+      "Radio & Comms"
+    ],
+    "screenshots": [
+      "store/screenshots/1_home.png",
+      "store/screenshots/2_hunt_radar.png",
+      "store/screenshots/3_detail.png",
+      "store/screenshots/4_very_close.png",
+      "store/screenshots/5_lite_hotcold.png",
+      "store/screenshots/6_list.png"
+    ],
+    "icon": "store/icon.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/ChiefFowks/snitch-zero",
+    "author": {
+      "github": "ChiefFowks",
+      "display_name": "TheWebWard"
+    },
+    "share_code": "SNTZ",
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": true,
+      "network": true,
+      "additional_hardware": false,
+      "background_service": false,
+      "external_display": false
+    },
+    "locales": {}
+  }
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Give the launcher user (pi) access to Bluetooth scanning, the display, the
+# keyboard and I2C (IMU / fuel gauge). Same approach as the official examples.
+set -e
+for grp in bluetooth video input i2c; do
+    if getent group "$grp" >/dev/null && id -u pi >/dev/null 2>&1; then
+        usermod -aG "$grp" pi || true
+    fi
+done
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl enable bluetooth >/dev/null 2>&1 || true
+fi
+exit 0

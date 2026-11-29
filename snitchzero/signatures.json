@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "updated": "2026-11-29",
+  "glasses": {
+    "company_ids": {
+      "0x01AB": "Meta Platforms",
+      "0x058E": "Meta Platforms Technologies",
+      "0x0D53": "Luxottica (Ray-Ban / Oakley Meta)",
+      "0x03C2": "Snap (Spectacles)"
+    },
+    "name_patterns": ["ray-?ban", "oakley meta", "spectacles", "meta glasses"],
+    "note": "Meta Quest headsets and other Meta gear share these IDs. Treat as 'possible'."
+  },
+  "skimmer": {
+    "name_patterns": ["^HC-0[5-8]$", "^RNBT-[0-9A-F]{4}$", "^linvor$", "^JDY-3[0-9]$"],
+    "mac_prefixes": ["00:06:66", "98:D3:31", "98:D3:32", "98:D3:34", "98:D3:35", "98:D3:36", "98:D3:37", "00:14:03", "00:21:13", "20:16:04"],
+    "strong_rssi": -70,
+    "note": "Based on serial Bluetooth modules found in recovered pump skimmers (UCSD Bluetana research, SparkFun teardown). No hit does NOT mean the pump is safe."
+  },
+  "tracker": {
+    "apple_company_id": "0x004C",
+    "apple_findmy_type": "0x12",
+    "apple_separated_len": "0x19",
+    "service_uuids": {
+      "fd5a": "Samsung SmartTag",
+      "feed": "Tile",
+      "feec": "Tile",
+      "fe33": "Chipolo"
+    },
+    "google_fmdn": {"service": "feaa", "frame_types": ["0x40", "0x41"], "label": "Google Find Hub tag"},
+    "following_minutes": 20,
+    "following_places": 2,
+    "following_minutes_no_places": 45
+  },
+  "alpr": {
+    "ble_name_patterns": ["^Flock", "^FS Ext Battery", "^Penguin", "^Pigvision"],
+    "mac_prefixes": ["70:C9:4E", "3C:91:80", "D8:F3:BC", "58:8E:81", "EC:1B:BD"],
+    "note": "Flock reportedly disabled its Wi-Fi AP (late 2025) and BLE beacons (2026). Expect few hits; patterns kept for older units."
+  }
+}
