@@ -164,6 +164,21 @@ class App:
 KEYMAP_CHARS = {"f": "up", "x": "down", "z": "left", "c": "right", "`": "back"}
 
 
+def _open_fullscreen(pygame):
+    """Open the device window, falling back to KMS/DRM when the chosen video driver
+    isn't compiled in. Debian's python3-pygame has no Wayland support, yet the CM0
+    image runs labwc, so the launcher picks "wayland" and set_mode() fails."""
+    try:
+        return pygame.display.set_mode((SCREEN_W, SCREEN_H), pygame.FULLSCREEN)
+    except pygame.error:
+        if os.environ.get("SDL_VIDEODRIVER") == "kmsdrm":
+            raise
+        os.environ["SDL_VIDEODRIVER"] = "kmsdrm"
+        pygame.display.quit()
+        pygame.display.init()
+        return pygame.display.set_mode((SCREEN_W, SCREEN_H), pygame.FULLSCREEN)
+
+
 def run(demo: bool = False, scale: int = 1, hunt_override: str | None = None, fullscreen: bool | None = None):
     import pygame  # type: ignore
 
@@ -172,7 +187,7 @@ def run(demo: bool = False, scale: int = 1, hunt_override: str | None = None, fu
     on_device = fullscreen if fullscreen is not None else not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
     pygame.init()
     if on_device:
-        window = pygame.display.set_mode((SCREEN_W, SCREEN_H), pygame.FULLSCREEN)
+        window = _open_fullscreen(pygame)
         scale = 1
     else:
         window = pygame.display.set_mode((SCREEN_W * scale, SCREEN_H * scale))
